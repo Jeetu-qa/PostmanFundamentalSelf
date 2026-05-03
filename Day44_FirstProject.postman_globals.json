@@ -1,0 +1,15 @@
+{
+	"id": "592d749f-8847-45dd-8a4c-857342b531f4",
+	"values": [
+		{
+			"key": "ContentType_JSON",
+			"value": "",
+			"type": "default",
+			"enabled": true
+		}
+	],
+	"name": "Day44_FirstProject Globals",
+	"_postman_variable_scope": "globals",
+	"_postman_exported_at": "2026-05-03T21:09:47.580Z",
+	"_postman_exported_using": "Postman/12.8.4"
+}

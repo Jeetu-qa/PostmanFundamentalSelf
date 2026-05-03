@@ -1,0 +1,448 @@
+{
+  "info": {
+    "_postman_id": "f6770da2-5e9a-440c-96af-cc8ef7ee7c11",
+    "name": "Day64_E2E_NewmanRunner",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "3473384"
+  },
+  "item": [
+    {
+      "name": "Create a User",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "81caa9b642ea5cd9b067a4b178cfba595481404830d1824c468ae95c7d8c0c82",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"name\":\"{{Name}}\",\r\n    \"email\": \"{{Email}}\",\r\n    \"gender\": \"{{Gender}}\",\r\n   \"status\": \"{{Status}}\",\r\n   \"phone\": \"{{PhoneNumber}}\"\r\n}\r\n\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/{{Users_EndPoint}}",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "{{Users_EndPoint}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch a Single User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
+      "request": {
+        "method": "GET",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/{{Users_EndPoint}}/{{User ID}}",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "{{Users_EndPoint}}",
+            "{{User ID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Modifying the User Details",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "81caa9b642ea5cd9b067a4b178cfba595481404830d1824c468ae95c7d8c0c82",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "PATCH",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "    {\r\n    //\"name\": \"{{$randomFirstName}}\",\r\n    //\"email\": \"{{$randomEmail}}\",\r\n   // \"gender\": \"male\",\r\n    \"status\":\"{{Status}}\"\r\n    //\"phone\": \"{{$randomPhoneNumber}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{BaseURL}}/{{Users_EndPoint}}/{{User ID}}",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "{{Users_EndPoint}}",
+            "{{User ID}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete a User",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{BaseURL}}/{{Users_EndPoint}}/{{User ID}}",
+          "host": [
+            "{{BaseURL}}"
+          ],
+          "path": [
+            "{{Users_EndPoint}}",
+            "{{User ID}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "81caa9b642ea5cd9b067a4b178cfba595481404830d1824c468ae95c7d8c0c82",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "const httpMethod = pm.request.method;\r",
+          "if (httpMethod.toUpperCase() == 'POST') {\r",
+          "    if (pm.info.requestName.toUpperCase().includes('POST')) {\r",
+          "        let titleOfPost = [\"My Post\", \"My Views\", \"My Thoughts\"];\r",
+          "        pm.variables.set(\"Title of Post\", Math.floor(Math.random * titleOfPost.length));\r",
+          "\r",
+          "        let alphabet = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 \";\r",
+          "\r",
+          "        function generateBody(length) {\r",
+          "            let data = '';\r",
+          "            for (let i = 0; i < length; i++) {\r",
+          "                data = alphabet[Math.floor(Math.random * alphabet.length)];\r",
+          "\r",
+          "            }\r",
+          "            return data;\r",
+          "        }\r",
+          "        pm.variables.set(\"Body of the Post\", generateBody(30));\r",
+          "    }\r",
+          "    else {\r",
+          "\r",
+          "\r",
+          "        //Checking if we have any data from external source file like csv,json\r",
+          "        if (pm.iterationData.get(\"name\") == undefined) {\r",
+          "            //Math.random()-->Returns random value between 0 and 1\r",
+          "            //Math.random*gender.length-->Suppose Math.random() returns 0.6\r",
+          "            //0.6*2 -> 1.2//it gives value 1\r",
+          "\r",
+          "            //Math.floor()-->Returns the largest integer less than or equal to a given number.\r",
+          "            //(Which will take floor value of decimal value)\r",
+          "\r",
+          "            //Math.seal()-->Seals an object, preventing new properties from being added to it and marking all existing properties as non-configurable. Values of present properties can still be changed.\r",
+          "            //gives value 2 from 1.2\r",
+          "\r",
+          "            let gender = ['male', 'female'];\r",
+          "            let number = Math.floor(Math.random() * gender.length);\r",
+          "            pm.variables.set(\"Gender\", gender[number]);\r",
+          "\r",
+          "            let status = ['active', 'inactive'];\r",
+          "            number = Math.floor(Math.random() * status.length);\r",
+          "            pm.variables.set(\"Status\", status[number]);\r",
+          "\r",
+          "            pm.variables.set(\"Name\", pm.variables.replaceIn(\"{{$randomFirstName}}\"));\r",
+          "            pm.variables.set(\"Email\", pm.variables.replaceIn(\"{{$randomEmail}}\"));\r",
+          "            pm.variables.set(\"PhoneNumber\", pm.variables.replaceIn(\"{{$randomPhoneNumber}}\"));\r",
+          "        }\r",
+          "\r",
+          "\r",
+          "        //fetching from csv file\r",
+          "        else {\r",
+          "            pm.variables.set(\"Name\", pm.iterationData.get(\"name\"));\r",
+          "            pm.variables.set(\"Gender\", pm.iterationData.get(\"gender\"));\r",
+          "            pm.variables.set(\"Status\", pm.iterationData.get(\"status\"));\r",
+          "            pm.variables.set(\"Email\", pm.iterationData.get(\"email\"));\r",
+          "            pm.variables.set(\"Phone Number\", pm.iterationData.get(\"phone\"));\r",
+          "        }\r",
+          "    }\r",
+          "}\r",
+          "\r",
+          "else if (httpMethod.toUpperCase() == 'PATCH') {\r",
+          "    pm.variables.set(\"Status\", \"inactive\");\r",
+          "}\r",
+          "\r",
+          "//Adding the request header dynamically at the time of execution\r",
+          "pm.request.headers.upsert({\r",
+          "    key: \"Authorization\",\r",
+          "    value: pm.collectionVariables.get(\"AuthToken\")\r",
+          "});\r",
+          "\r",
+          "pm.request.headers.upsert({\r",
+          "    key: \"Content-Type\",\r",
+          "    value: pm.globals.get(\"ContentType_JSON\")\r",
+          "});\r",
+          "\r",
+          "\r",
+          "\r",
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.test(\"Validate the status code\", () => {\r",
+          "    //Fetch the http method\r",
+          "    const httpMethod = pm.request.method;\r",
+          "\r",
+          "    switch (httpMethod.toUpperCase) {\r",
+          "        case \"POST\": {\r",
+          "            pm.response.to.have.status(201);\r",
+          "        }\r",
+          "            break;\r",
+          "\r",
+          "        case \"GET\":\r",
+          "        case \"PUT\":\r",
+          "        case \"PATCH\": {\r",
+          "            pm.resppnse.to.have.status(200);\r",
+          "        }\r",
+          "            break;\r",
+          "\r",
+          "\r",
+          "        case \"DELETE\": {\r",
+          "            pm.response.to.have.status(204);\r",
+          "\r",
+          "        }\r",
+          "            break;\r",
+          "\r",
+          "    }\r",
+          "});\r",
+          "\r",
+          "pm.test(\"Validate the response time\", () => {\r",
+          "    //Validating the response time is less than 200ms or not\r",
+          "    pm.response.to.have.responseTime.to.be.lessThanOrEqual(3000);\r",
+          "});\r",
+          "\r",
+          "\r",
+          "pm.test(\"Validate the response\", () => {\r",
+          "\r",
+          "    //**********************Request level scripting**************/\r",
+          "    //pm.info.requestName -->Fetches the name of request\r",
+          "    if (pm.request.method.toUpperCase() != \"DELETE\") {\r",
+          "        if (pm.info.requestName == 'Fetch Users List') {\r",
+          "            const response = pm.response.json();\r",
+          "            let validateEmailFormat = () => {\r",
+          "                let data = response.map(s => s.email).every(s => s.includes(\"@\"));\r",
+          "                pm.expect(data).to.be.true; //Validating that all emails contain @ symbol\r",
+          "            }\r",
+          "\r",
+          "            pm.test(\"Validate Email format\", validateEmailFormat);\r",
+          "            pm.test(\"Validate only 10 user details are displayed\", () => {\r",
+          "                let data = response.map(s => s.id);\r",
+          "                pm.expect(data.length).to.be.lessThanOrEqual(10);\r",
+          "            });\r",
+          "        }\r",
+          "\r",
+          "        else if (pm.info.requestName.toUpperCase().includes('POSTS')) {\r",
+          "            const response = pm.response.json();\r",
+          "            pm.variables.set(\"Post ID\", response[\"id\"]);\r",
+          "        }\r",
+          "        else {\r",
+          "\r",
+          "\r",
+          "            //Validating the response body, storing the response in JSON format\r",
+          "            const response = pm.response.json();\r",
+          "\r",
+          "            //checking the given JSOn keys are present in repsonse or not\r",
+          "            pm.expect(response).to.have.all.keys(\"id\", \"name\", \"email\", \"gender\", \"status\", \"phone\");\r",
+          "\r",
+          "            //Checks if the response body is a JSON format pr not\r",
+          "            //pm.expect(response).to.be.json;\r",
+          "            //Validating the data type of the response keys\r",
+          "            let {\r",
+          "                id: userID,\r",
+          "                name: userName,\r",
+          "                email: userEmail,\r",
+          "                gender: userGender,\r",
+          "                status: userStatus,\r",
+          "                phone: userPhone\r",
+          "            } = response;\r",
+          "            //Checking whether the userID is numeric or not\r",
+          "            pm.expect(userID).to.be.a('Number');\r",
+          "            //Checking whether the userName is String or not\r",
+          "            pm.expect(userName).to.be.a('String');\r",
+          "            //Checking whether the userEmail is String or not\r",
+          "            pm.expect(userEmail).to.be.a('String');\r",
+          "            //Checking whether the userGender is String or not\r",
+          "            pm.expect(userGender).to.be.a('String');\r",
+          "            //Checking whether the userStatus is String or not\r",
+          "            pm.expect(userStatus).to.be.a('String');\r",
+          "            //Checking whether the userPhone is String or not\r",
+          "            pm.expect(userPhone).to.be.a('String');\r",
+          "\r",
+          "\r",
+          "            //Validate req and response body**************\r",
+          "            pm.expect(userName).to.be.eql(pm.variables.get(\"Name\"));\r",
+          "            pm.expect(userEmail).to.be.eql(pm.variables.get(\"Email\"));\r",
+          "            pm.expect(userGender).to.be.eql(pm.variables.get(\"Gender\"));\r",
+          "            pm.expect(userStatus).to.be.eql(pm.variables.get(\"Status\"));\r",
+          "            pm.expect(userPhone).to.be.eql(pm.variables.get(\"PhoneNumber\"));\r",
+          "\r",
+          "            //************validating gender accepts only male or female values */\r",
+          "            pm.expect(userGender).to.be.oneOf(['male', 'female']);\r",
+          "\r",
+          "\r",
+          "            //************validating status accepts only active or inactive values */\r",
+          "            pm.expect(userStatus).to.be.oneOf(['active', 'inactive']);\r",
+          "\r",
+          "            //Storing the user ID for future purpose\r",
+          "            pm.variables.set(\"User ID\", userID);\r",
+          "        }\r",
+          "    }\r",
+          "    else {\r",
+          "        pm.test(\"Validate the response\", () => {\r",
+          "            //Validating the response body, storing the response in TEXT format\r",
+          "            const response = pm.response.text();\r",
+          "\r",
+          "            pm.expect(response).to.be.eql('');\r",
+          "\r",
+          "        });\r",
+          "\r",
+          "\r",
+          "    }\r",
+          "});\r",
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "AuthToken",
+      "value": ""
+    },
+    {
+      "key": "User_EndPoint",
+      "value": ""
+    },
+    {
+      "key": "Content-Type",
+      "value": ""
+    }
+  ]
+}
